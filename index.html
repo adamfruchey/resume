@@ -7,32 +7,85 @@
 <meta name="theme-color" content="#ad412e">
 <title>Adam Fruchey | Resume</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;700&display=swap">
 <style>
+:root{--rust:#ad412e;--deep:#7d2a1b;--ink:#241815;--soft:#6b5a55;--line:#e6dcd9}
 *{box-sizing:border-box;margin:0}
-body{font:400 18px/1.5 Jost,system-ui,sans-serif;color:#1b1b1b;background:#fff;min-height:100svh;display:flex;flex-direction:column}
-header{background:#ad412e;color:#fff;text-align:center;padding:72px 24px 60px}
-h1{font-weight:700;font-size:clamp(30px,8vw,54px);line-height:1.15;letter-spacing:.14em;margin-right:-.14em;text-transform:uppercase}
-header p{font-size:20px;margin-top:12px}
-main{flex:1;width:100%;max-width:420px;margin:0 auto;padding:52px 24px;text-align:center}
-.get,.in{display:block;font-weight:700;font-size:21px;padding:17px;border:2px solid #ad412e;border-radius:12px;text-decoration:none}
-.get{background:#ad412e;color:#fff}
-.get:hover{background:#94351f}
-.in{margin-top:14px;color:#94351f}
-.in:hover{background:#faf0ee}
-.see{display:inline-block;margin-top:18px;padding:8px;color:#94351f;text-underline-offset:4px}
-a:focus-visible{outline:3px solid #1b1b1b;outline-offset:3px}
+body{font:400 18px/1.55 Jost,system-ui,sans-serif;color:var(--ink);background:#fff}
+.wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+header{background:var(--rust);color:#fff;padding:clamp(56px,10vw,112px) 0 0;overflow:hidden}
+h1{font-weight:700;font-size:clamp(52px,12.5vw,136px);line-height:.92;letter-spacing:-.035em;margin-left:-.04em}
+.role{font-weight:500;font-size:clamp(21px,3vw,28px);margin-top:24px}
+.lead{font-size:clamp(18px,2.2vw,21px);max-width:33em;margin-top:8px;color:#fbe6e1}
+.go{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.go a{font-weight:700;font-size:19px;padding:15px 28px;border:2px solid #fff;border-radius:10px;text-decoration:none;color:#fff;transition:background .15s,color .15s}
+.go .get{background:#fff;color:var(--deep)}
+.go .get:hover{background:#fbe6e1}
+.go a:not(.get):hover{background:var(--deep)}
+canvas{display:block;width:100%;height:clamp(130px,20vw,210px);margin-top:18px}
+section{padding:clamp(44px,7vw,76px) 0 0}
+h2{font-weight:700;font-size:clamp(28px,4vw,38px);letter-spacing:-.02em;margin-bottom:8px}
+.job{display:grid;grid-template-columns:210px 1fr;gap:4px 32px;padding:26px 0;border-bottom:1px solid var(--line)}
+.job:last-child{border:0}
+.when{color:var(--soft)}
+h3{font-weight:700;font-size:22px;line-height:1.3}
+.job p{max-width:36em;margin-top:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:44px 64px}
+ul{list-style:none;padding:0;columns:2;column-gap:28px;margin-top:14px}
+li{padding:5px 0;break-inside:avoid}
+.deg{margin-top:16px}
+.deg span{display:block;color:var(--soft)}
+footer{margin-top:clamp(52px,8vw,88px);background:var(--ink);color:#fff;padding:34px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+footer a{color:#fff;text-underline-offset:4px}
+a:focus-visible{outline:3px solid #ffc9bd;outline-offset:3px}
+@media(max-width:680px){.job,.two{grid-template-columns:1fr}.go a{flex:1 1 100%;text-align:center}}
+@media(max-width:400px){ul{columns:1}}
 </style>
 </head>
 <body>
 <header>
-  <h1>Adam Fruchey</h1>
-  <p>Senior Reliability Engineer<br>Columbus, OH</p>
+  <div class="wrap">
+    <h1>Adam Fruchey</h1>
+    <p class="role">Senior Reliability Engineer, Abbott</p>
+    <p class="lead">I keep high-volume production lines running, and lead the predictive maintenance program for the whole plant.</p>
+    <div class="go">
+      <a class="get" href="Adam-Fruchey-Resume.pdf" download>Download resume</a>
+      <a href="https://www.linkedin.com/in/adam-fruchey-15944b159/">View LinkedIn</a>
+    </div>
+  </div>
+  <canvas id="trace" role="img" aria-label="A vibration trace that settles from rough to smooth"></canvas>
 </header>
-<main>
-  <a class="get" href="Adam-Fruchey-Resume.pdf" download>Download resume</a>
-  <a class="in" href="https://www.linkedin.com/in/adam-fruchey-15944b159/">View LinkedIn</a>
-  <a class="see" href="Adam-Fruchey-Resume.pdf">View resume in your browser</a>
+<main class="wrap">
+  <section>
+    <h2>Experience</h2>
+    <div class="job"><p class="when">2025 to present</p><div><h3>Senior Reliability Engineer, 2oz Line</h3><p>Helped move production from a legacy line to a new manufacturing system while keeping output up. Took part in and led factory acceptance tests, commissioning and validation.</p></div></div>
+    <div class="job"><p class="when">2022 to 2025</p><div><h3>Reliability Engineer, 8oz Line</h3><p>Completed a Six Sigma Green Belt project on line efficiency, downtime and mean time between failures. Took on the plant-wide predictive maintenance program.</p></div></div>
+    <div class="job"><p class="when">2021 to 2022</p><div><h3>Maintenance Engineer</h3><p>Ran root cause analysis on recurring equipment problems, led continuous improvement projects and oversaw work order planning.</p></div></div>
+  </section>
+  <section class="two">
+    <div><h2>Skills</h2><ul><li>Predictive maintenance</li><li>Vibration analysis, Cat II</li><li>Six Sigma Green Belt</li><li>FMEA</li><li>Maximo</li><li>AutoCAD</li></ul></div>
+    <div><h2>Education</h2><p class="deg"><strong>Master of Business Administration</strong><span>Bowling Green State University, expected summer 2027</span></p><p class="deg"><strong>BS, Mechanical Engineering</strong><span>The Ohio State University, 2020</span></p></div>
+  </section>
 </main>
+<footer><div class="wrap"><span>Adam Fruchey, Columbus, Ohio</span><a href="Adam-Fruchey-Resume.pdf">View resume in your browser</a></div></footer>
+<script>
+const c=document.getElementById('trace'),g=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function draw(t){
+  const r=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;
+  if(c.width!==Math.round(w*r)||c.height!==Math.round(h*r)){c.width=Math.round(w*r);c.height=Math.round(h*r)}
+  g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);
+  g.lineWidth=2.5;g.lineJoin='round';g.strokeStyle='#fff';g.beginPath();
+  const s=t/1000;
+  for(let x=0;x<=w;x+=1.5){
+    const p=x/w,rough=Math.pow(1-p,2.2),k=x/9;
+    const y=Math.sin(x/46-s*1.6)*.17+rough*(Math.sin(k*1.9-s*5)*.3+Math.sin(k*3.7+s*3.1)*.24+Math.sin(k*6.1-s*7)*.17);
+    x?g.lineTo(x,h/2+y*h*.62):g.moveTo(x,h/2+y*h*.62);
+  }
+  g.stroke();
+  if(!still)requestAnimationFrame(draw);
+}
+draw(900);if(still)addEventListener('resize',()=>draw(900));
+</script>
 </body>
 </html>
